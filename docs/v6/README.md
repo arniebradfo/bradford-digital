@@ -12,7 +12,16 @@ Working notes for v6. Started 2026-11-24. Branch: `v6`.
 
 ## Wireframe
 
-The v6 homepage wireframe lives at `/` on this branch; the v5 homepage is kept at `/v5` for comparison.
+Four homepage concepts, switchable from the blue bar at the top of each (the v5 homepage is kept at `/v5`):
+
+| # | Route | Concept | Point of view |
+|---|---|---|---|
+| 1 | `/` | Index | A structured document: who I am, then work by employer |
+| 2 | `/concept/2` | Showcase | The work is the hero: big screenshots ordered by impact, words after |
+| 3 | `/concept/3` | Readout | Engineer's spec sheet: proof numbers and every project on one dense screen |
+| 4 | `/concept/4` | Capabilities | How I work first, then work grouped by what it proves I can do |
+
+- Concepts: `app/home/Concept1.tsx` to `Concept4.tsx`; shared parts (concept bar, header, archive) in `app/home/shared.tsx`
 
 - Copy: [`app/home/content.ts`](../../app/home/content.ts), the single source for the page and `/llms.txt`. Strings starting with `TBD` render as visible gaps.
 - Page: [`app/page.tsx`](../../app/page.tsx), styles: [`app/home/Home.module.css`](../../app/home/Home.module.css)

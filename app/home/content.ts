@@ -15,6 +15,8 @@ export interface LinkItem {
 export interface Project {
   name: string;
   eyebrow: string;
+  /** Headline proof number, shown where space is tight. */
+  stat?: string;
   summary: string;
   specs: string[];
   links: LinkItem[];
@@ -25,6 +27,7 @@ export interface Project {
 export interface WorkGroup {
   id: string;
   org: string;
+  role: string;
   years: string;
   summary: string;
   projects: Project[];
@@ -64,6 +67,25 @@ export const profileLinks: LinkItem[] = [
   },
 ];
 
+export const principles: { name: string; line: string }[] = [
+  {
+    name: "The experience is the product",
+    line: "Not the mockup or the code. What counts is the experience someone has using it.",
+  },
+  {
+    name: "Ship early, then iterate",
+    line: "Get 80% of the way there fast, put it in front of people, and keep improving.",
+  },
+  {
+    name: "Design by subtraction",
+    line: "Put a lot out there, then remove what doesn't work until only the essentials are left.",
+  },
+  {
+    name: "Range multiplies",
+    line: "Research, design & engineering each make the others better.",
+  },
+];
+
 export const profile: { label: string; items: string[] }[] = [
   {
     label: "What I do",
@@ -87,12 +109,7 @@ export const profile: { label: string; items: string[] }[] = [
   },
   {
     label: "How",
-    items: [
-      "Real over perfect",
-      "Ship early, then iterate",
-      "Design by subtraction",
-      "Range multiplies",
-    ],
+    items: principles.map((p) => p.name),
   },
   {
     label: "Experience",
@@ -110,6 +127,7 @@ export const work: WorkGroup[] = [
   {
     id: "microsoft",
     org: "Microsoft",
+    role: "Senior UX Engineer",
     years: "2025 to now",
     summary:
       "Rapid prototyping and design systems for Microsoft Foundry and GitHub.",
@@ -117,9 +135,10 @@ export const work: WorkGroup[] = [
       {
         name: "Replica",
         eyebrow: "GitHub · Open source",
+        stat: "578 GitHub stars",
         summary:
           "An open-source tool that turns ideas into working prototypes with AI, guided by your team's design system.",
-        specs: ["578 GitHub stars", "Runs in the GitHub Copilot app", "TBD: my role"],
+        specs: ["Runs in the GitHub Copilot app", "TBD: my role"],
         links: [
           { label: "GitHub", href: "https://github.com/github/replica" },
           { label: "Intro video", href: "https://www.youtube.com/watch?v=J2Z28CwIfsA" },
@@ -143,6 +162,7 @@ export const work: WorkGroup[] = [
   {
     id: "pnnl",
     org: "Pacific Northwest National Laboratory",
+    role: "Software Engineer III, UX",
     years: "2019 to 2025",
     summary:
       "20+ React apps for federal agencies, 4 as team lead, in cybersecurity, energy, and national security.",
@@ -150,9 +170,10 @@ export const work: WorkGroup[] = [
       {
         name: "RedEye",
         eyebrow: "CISA · Cybersecurity",
+        stat: "2.8k GitHub stars",
         summary:
           "Visualizes red team command-and-control logs so analysts can replay an attack and plan defenses.",
-        specs: ["2.8k GitHub stars", "Open source for CISA"],
+        specs: ["Open source for CISA"],
         links: [
           { label: "Case study", href: "/work/RedEye" },
           { label: "GitHub", href: "https://github.com/cisagov/RedEye" },
@@ -200,6 +221,7 @@ export const work: WorkGroup[] = [
   {
     id: "asi",
     org: "Autonomous Solutions",
+    role: "Senior UX Designer & UI Engineer",
     years: "2015 to 2018",
     summary:
       "Led a small UX team designing software that commands fleets of autonomous vehicles.",
@@ -281,4 +303,49 @@ export const archive: { tag: string; title: string; years: string; summary: stri
     years: "2010 to 2017",
     summary: "Branding, packaging & illustration for small businesses.",
   },
+];
+
+/** Every featured project with its employer, in homepage order. */
+export const allProjects = work.flatMap((g) =>
+  g.projects.map((p) => ({ ...p, org: g.org, years: g.years }))
+);
+
+export const findProject = (name: string) => {
+  const p = allProjects.find((p) => p.name === name);
+  if (!p) throw new Error(`Unknown project: ${name}`);
+  return p;
+};
+
+/** Proof points: facts a recruiter can scan in a second. */
+export const proof: { value: string; label: string }[] = [
+  { value: "10+", label: "years designing & building software" },
+  { value: "20+", label: "React apps shipped for federal agencies" },
+  { value: "60k", label: "active installs of my WordPress plugin" },
+  { value: "2.8k", label: "GitHub stars on RedEye" },
+];
+
+/** Work grouped by what it proves I can do, in hiring-keyword terms. */
+export const capabilities: { name: string; summary: string; projects: string[] }[] = [
+  {
+    name: "AI prototyping",
+    summary: "Tools that turn ideas into working prototypes, guided by a team's design system.",
+    projects: ["Replica"],
+  },
+  {
+    name: "Design systems",
+    summary: "Component libraries, themes & Figma libraries that keep design and code in sync.",
+    projects: ["CoreAI Design System", "Blueprint Styler & Figma library", "Mobius"],
+  },
+  {
+    name: "Data-heavy apps",
+    summary: "Making complex data usable: cyber operations, energy infrastructure & water.",
+    projects: ["RedEye", "Hydropower eLibrary", "IrrigationViz"],
+  },
+];
+
+/** Career timeline, newest first: featured employers plus earlier roles. */
+export const experience: { years: string; org: string; role: string }[] = [
+  ...work.map(({ years, org, role }) => ({ years, org, role })),
+  { years: "2013 to 2015", org: "Bestway", role: "Product Designer" },
+  { years: "2009 to 2013", org: "University of Georgia", role: "BFA, Graphic Design" },
 ];

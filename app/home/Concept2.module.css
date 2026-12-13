@@ -1,0 +1,144 @@
+/* Concept 2, Showcase. Tokens come from .Root in Home.module.css. */
+
+.Intro {
+  padding-block: 48px 40px;
+}
+.IntroGrid {
+  display: grid;
+  gap: 16px var(--gap);
+  align-items: end;
+}
+@media (min-width: 960px) {
+  .IntroGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.IntroName {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--fg-1);
+}
+.IntroRole {
+  color: var(--fg-3);
+}
+.IntroLine {
+  max-width: 32ch;
+  font-size: var(--size-lead);
+  line-height: 1.3;
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+
+/* One project per slab: big image, then a three-part spec row */
+
+.Slab {
+  padding-block: 16px 72px;
+}
+@media (min-width: 720px) {
+  .Slab {
+    padding-bottom: 120px;
+  }
+}
+.SlabImage {
+  font-size: 13px;
+}
+.SlabSpec {
+  display: grid;
+  gap: 16px var(--gap);
+  margin-top: 20px;
+}
+@media (min-width: 960px) {
+  .SlabSpec {
+    grid-template-columns: 3fr 5fr 4fr;
+  }
+}
+.SlabTitle {
+  margin-top: 4px;
+  font-size: var(--size-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.SlabSummary {
+  max-width: 44ch;
+  color: var(--fg-1);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Bands after the work */
+
+.Band {
+  border-top: 1px solid var(--rule);
+  padding-block: 32px var(--space-section);
+}
+
+.ToolStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 32px var(--gap);
+  margin-top: 24px;
+}
+.ToolStrip a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ToolStat {
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--fg-1);
+}
+.ToolName {
+  color: var(--fg-1);
+}
+
+.About {
+  display: grid;
+  gap: 48px var(--gap);
+}
+@media (min-width: 960px) {
+  .About {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+.Statement {
+  max-width: 40ch;
+  margin-top: 12px;
+  font-size: var(--size-lead);
+  line-height: 1.35;
+  color: var(--fg-1);
+}
+.Profile {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.Profile dd {
+  margin: 4px 0 0;
+  color: var(--fg-1);
+}
+
+/* Sideways scrolling is reserved for media */
+.Film {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(70vw, 320px);
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* line the first item up with the container edge on wide screens */
+  padding-inline: max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter));
+  scroll-padding-inline: max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter));
+  margin-top: 24px;
+  scrollbar-width: none;
+}
+.Film li {
+  scroll-snap-align: start;
+}

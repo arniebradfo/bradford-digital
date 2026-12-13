@@ -95,7 +95,8 @@
   font-style: var(--accent-style);
   color: var(--fg-1);
 }
-.Root ul {
+.Root ul,
+.Root ol {
   list-style: none;
   padding: 0;
 }
@@ -155,7 +156,8 @@
 }
 .Nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 4px 20px;
   font-family: var(--font-meta);
   font-size: var(--size-meta);
   text-transform: var(--meta-case);
@@ -163,6 +165,7 @@
 }
 .Nav a {
   color: var(--fg-2);
+  white-space: nowrap;
 }
 @media (max-width: 600px) {
   .Nav {
@@ -499,4 +502,62 @@
 }
 .FooterBar > :first-child {
   margin-right: auto;
+}
+
+/* Concept switcher: wireframe tooling, deliberately off-palette */
+
+.ConceptBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: hsl(225, 90%, 52%);
+  color: white;
+  font-family: var(--plex-font-family-mono), ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ConceptBarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-block: 8px;
+}
+.ConceptLabel {
+  opacity: 0.7;
+}
+.ConceptTabs {
+  display: flex;
+  gap: 4px;
+}
+.Root .ConceptTabs a {
+  padding: 2px 8px;
+  border: 1px solid hsla(0, 0%, 100%, 0.4);
+  border-radius: 4px;
+  color: white;
+  text-decoration: none;
+}
+.Root .ConceptTabs a:hover {
+  border-color: white;
+}
+.Root .ConceptTabs a[aria-current="page"] {
+  background: white;
+  color: hsl(225, 90%, 40%);
+  border-color: white;
+}
+.ConceptPov {
+  flex: 1 1 320px;
+  opacity: 0.9;
+}
+.Root .ConceptPov strong {
+  color: white;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .ConceptBar {
+    position: static;
+  }
+  .ConceptTabs a:not([aria-current="page"]) .ConceptName {
+    display: none;
+  }
 }

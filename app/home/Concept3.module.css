@@ -1,0 +1,194 @@
+/* Concept 3, Readout. Hairline cells drawn with a 1px gap over the rule color. */
+
+.Cells {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.Cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.Top {
+  margin-top: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+.Identity {
+  grid-column: 1 / -1;
+  padding-block: 32px;
+}
+@media (min-width: 960px) {
+  .Top {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .Identity {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}
+.Name {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg-1);
+}
+.Role {
+  font-size: var(--size-lead);
+  line-height: 1.2;
+  color: var(--fg-3);
+}
+.Line {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--fg-1);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.Proof {
+  justify-content: space-between;
+  min-height: 140px;
+}
+.ProofValue {
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg-1);
+}
+
+.Three {
+  margin-top: 12px;
+}
+@media (min-width: 720px) {
+  .Three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.List li {
+  color: var(--fg-1);
+}
+
+.Block {
+  margin-top: 56px;
+}
+.BlockHead {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Work index table */
+
+.Table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.Table th {
+  padding: 8px 12px 8px 0;
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  font-weight: 400;
+  text-transform: var(--meta-case);
+  letter-spacing: var(--meta-tracking);
+  color: var(--fg-3);
+}
+.Table td {
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.Table tbody tr:hover td {
+  background: var(--surface);
+}
+.Num {
+  width: 3ch;
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  color: var(--fg-3);
+}
+.Summary {
+  display: block;
+  max-width: 52ch;
+  color: var(--fg-3);
+}
+.TableLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  white-space: nowrap;
+}
+@media (max-width: 719px) {
+  .Wide {
+    display: none;
+  }
+}
+
+/* Two logs side by side */
+
+.Split {
+  display: grid;
+  gap: 0 var(--gap);
+}
+@media (min-width: 960px) {
+  .Split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.Log li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.Inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 12px;
+}
+
+.Foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px 48px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Phones: each row stacks as number | project, with proof underneath */
+@media (max-width: 719px) {
+  .Table thead {
+    display: none;
+  }
+  .Table tr {
+    display: grid;
+    grid-template-columns: 4ch 1fr;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .Table td {
+    padding: 0;
+    border: 0;
+  }
+  .Table td:nth-child(5) {
+    grid-column: 2;
+    margin-top: 6px;
+    font-family: var(--font-meta);
+    font-size: var(--size-meta);
+    color: var(--fg-1);
+  }
+}
