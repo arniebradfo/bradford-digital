@@ -1,0 +1,276 @@
+/* Concept 5, Merge. Edge to edge: no max width, content runs gutter to gutter and screenshots bleed off the right edge. */
+
+/* doubled class so these win over .Root's tokens regardless of stylesheet order */
+.Bleed.Bleed {
+  --max: none;
+}
+@media (min-width: 720px) {
+  .Bleed.Bleed {
+    --gutter: 24px;
+  }
+}
+
+/* Hero: the name fills the width */
+
+.Hero {
+  padding-block: 56px 48px;
+}
+@media (min-width: 720px) {
+  .Hero {
+    padding-block: 96px 64px;
+  }
+}
+.Name {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(48px, 12.4vw, 260px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--fg-1);
+}
+:global(html[data-mode="engineer"]) .Name {
+  font-size: clamp(40px, 10.6vw, 220px);
+  letter-spacing: -0.07em;
+}
+.Headline {
+  color: var(--fg-3);
+}
+.HeroFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 48px;
+  margin-top: 40px;
+}
+.HeroFoot ul {
+  margin-top: 0;
+}
+.OneLiner {
+  max-width: 30ch;
+  font-size: var(--size-lead);
+  line-height: 1.3;
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+
+/* Skill sets in divided blocks */
+
+.Skills {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.SkillList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 960px) {
+  .SkillList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.SkillList > div {
+  padding: 24px 16px 28px 0;
+}
+.SkillList > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--rule);
+}
+@media (max-width: 959px) {
+  .SkillList > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .SkillList > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (min-width: 960px) {
+  .SkillList > div {
+    padding-inline: 24px;
+  }
+  .SkillList > div:first-child {
+    padding-left: 0;
+  }
+}
+.SkillList dt {
+  margin-bottom: 8px;
+}
+.SkillList dd {
+  margin: 0;
+  color: var(--fg-1);
+}
+
+/* Employer groups: sticky head on the left, work on the right */
+
+.Group {
+  padding-block: 32px var(--space-section);
+}
+.Group + .Group {
+  border-top: 1px solid var(--rule);
+}
+.GroupGrid {
+  display: grid;
+  gap: 32px var(--gap);
+}
+@media (min-width: 960px) {
+  .GroupGrid {
+    grid-template-columns: 3fr 9fr;
+  }
+  .GroupHead {
+    position: sticky;
+    top: 56px;
+    align-self: start;
+  }
+}
+.GroupHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.Org {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+.Role {
+  color: var(--fg-1);
+}
+.GroupSummary {
+  max-width: 34ch;
+  color: var(--fg-3);
+}
+.GroupBody {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  min-width: 0;
+}
+
+/* Tier 1: full screenshot */
+
+.Feature {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.Shot {
+  margin-inline: calc(-1 * var(--gutter));
+}
+.Shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+}
+.Shot > div {
+  border-radius: 0;
+}
+@media (min-width: 960px) {
+  .Shot {
+    margin-left: 0;
+  }
+  .Shot img,
+  .Shot > div {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+}
+.FeatureText {
+  display: grid;
+  gap: 12px var(--gap);
+}
+@media (min-width: 720px) {
+  .FeatureText {
+    grid-template-columns: 3fr 5fr 4fr;
+  }
+}
+.FeatureName {
+  margin-top: 4px;
+  font-size: var(--size-title);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.FeatureSummary {
+  max-width: 46ch;
+  color: var(--fg-1);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Tier 2: icon links, one card split into cells */
+
+.Tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.Tiles li {
+  display: flex;
+  background: var(--bg);
+}
+.Tile {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+}
+.Root .Tile:hover {
+  text-decoration: none;
+  background: var(--surface);
+}
+.Icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+.Icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.IconCover img {
+  object-fit: cover;
+}
+.IconEmpty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--rule-strong);
+  border-radius: inherit;
+  font-family: var(--font-meta);
+  color: var(--todo);
+}
+.TileText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.TileSummary {
+  color: var(--fg-2);
+}
+.TileStat {
+  margin-top: 6px;
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  color: var(--fg-1);
+}
+
+.Visual {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(45%, 200px), 1fr));
+  gap: var(--gap) 12px;
+}

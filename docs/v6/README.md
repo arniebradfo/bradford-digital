@@ -20,8 +20,11 @@ Four homepage concepts, switchable from the blue bar at the top of each (the v5 
 | 2 | `/concept/2` | Showcase | The work is the hero: big screenshots ordered by impact, words after |
 | 3 | `/concept/3` | Readout | Engineer's spec sheet: proof numbers and every project on one dense screen |
 | 4 | `/concept/4` | Capabilities | How I work first, then work grouped by what it proves I can do |
+| 5 | `/concept/5` | Merge | Concept 1 content in the Concept 4 layout, edge to edge; screenshots for case studies, icons for links |
 
-- Concepts: `app/home/Concept1.tsx` to `Concept4.tsx`; shared parts (concept bar, header, archive) in `app/home/shared.tsx`
+Feedback so far (2026-12-13): keep the big name hero saying just "UX Engineer"; keep work history by employer with sticky employer headings on the left; images must be large, v5-style screenshots; cut filler headers; under the hero, show skill sets (design, engineering, AI, domains) rather than design philosophy. Concept 2's layout and concept 3's work table didn't land; concept 3's subdivided cards did.
+
+- Concepts: `app/home/Concept1.tsx` to `Concept5.tsx`; concept 5's two-tier work data (features & icon links) in `app/home/ledger.ts`; shared parts (concept bar, header, archive) in `app/home/shared.tsx`
 
 - Copy: [`app/home/content.ts`](../../app/home/content.ts), the single source for the page and `/llms.txt`. Strings starting with `TBD` render as visible gaps.
 - Page: [`app/page.tsx`](../../app/page.tsx), styles: [`app/home/Home.module.css`](../../app/home/Home.module.css)

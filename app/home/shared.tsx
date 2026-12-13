@@ -87,6 +87,11 @@ export const concepts = [
     name: "Capabilities",
     pov: "Lead with how I work, then group the work by what it proves I can do.",
   },
+  {
+    id: "5",
+    name: "Merge",
+    pov: "Index content in the Capabilities layout. Edge to edge; screenshots for case studies, icons for links.",
+  },
 ] as const;
 
 export const conceptHref = (id: string) => (id === "1" ? "/" : `/concept/${id}`);

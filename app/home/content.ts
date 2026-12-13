@@ -44,6 +44,8 @@ export interface Tool {
 export const person = {
   name: "James Bradford",
   title: "Senior UX Engineer",
+  /** Shown big in the hero; the full title stays in metadata. */
+  headline: "UX Engineer",
   org: "Microsoft",
   location: "Seattle area",
   email: "james@bradford.digital",
@@ -348,4 +350,24 @@ export const experience: { years: string; org: string; role: string }[] = [
   ...work.map(({ years, org, role }) => ({ years, org, role })),
   { years: "2013 to 2015", org: "Bestway", role: "Product Designer" },
   { years: "2009 to 2013", org: "University of Georgia", role: "BFA, Graphic Design" },
+];
+
+/** Skill sets by kind, for the divided blocks under the hero. */
+export const skills: { label: string; items: string[] }[] = [
+  {
+    label: "Design",
+    items: ["UX research", "Interaction design", "Information architecture", "Design systems", "Prototyping"],
+  },
+  {
+    label: "Engineering",
+    items: ["React & TypeScript", "Next.js", "D3.js & Mapbox GL", "CSS & theming", "Node.js"],
+  },
+  {
+    label: "AI",
+    items: ["AI-assisted prototyping", "LLM code generation", "Design-to-code handoff", "GitHub Copilot"],
+  },
+  {
+    label: "Domains",
+    items: ["AI platforms", "Cybersecurity", "Geospatial & GIS", "Energy & water", "Autonomous vehicles"],
+  },
 ];
