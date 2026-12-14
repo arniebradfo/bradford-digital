@@ -506,9 +506,9 @@
 
 /* Concept switcher: wireframe tooling, deliberately off-palette */
 
+/* Not sticky, so the concepts' own sticky headers and rails sit flush with the top */
 .ConceptBar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   background: hsl(225, 90%, 52%);
   color: white;
@@ -528,6 +528,7 @@
 }
 .ConceptTabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 .Root .ConceptTabs a {

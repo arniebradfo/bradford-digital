@@ -92,6 +92,31 @@ export const concepts = [
     name: "Merge",
     pov: "Index content in the Capabilities layout. Edge to edge; screenshots for case studies, icons for links.",
   },
+  {
+    id: "a",
+    name: "Grid A",
+    pov: "Three even columns. Full-width employer headers stick as you scroll; screenshot across two cells, text in the third.",
+  },
+  {
+    id: "b",
+    name: "Grid B",
+    pov: "A label column on the left holds section names and project text, which stick beside their screenshots.",
+  },
+  {
+    id: "c1",
+    name: "Grid C · Index rail",
+    pov: "Narrow left rail as in-page navigation: every section listed, the current one highlighted as you scroll.",
+  },
+  {
+    id: "c2",
+    name: "Grid C · Pinned labels",
+    pov: "Each section's label sits in the rail and pins while you're in that section, then hands off to the next.",
+  },
+  {
+    id: "c3",
+    name: "Grid C · Vertical rail",
+    pov: "Section names run vertically down the rail with a scroll-progress line, like a book's spine.",
+  },
 ] as const;
 
 export const conceptHref = (id: string) => (id === "1" ? "/" : `/concept/${id}`);

@@ -21,6 +21,13 @@ Four homepage concepts, switchable from the blue bar at the top of each (the v5 
 | 3 | `/concept/3` | Readout | Engineer's spec sheet: proof numbers and every project on one dense screen |
 | 4 | `/concept/4` | Capabilities | How I work first, then work grouped by what it proves I can do |
 | 5 | `/concept/5` | Merge | Concept 1 content in the Concept 4 layout, edge to edge; screenshots for case studies, icons for links |
+| A | `/concept/a` | Grid A | Three even columns; sticky full-width employer headers; screenshot over two cells, text in the third |
+| B | `/concept/b` | Grid B | Five columns: label column on the left holds section names and sticky project text |
+| C1 | `/concept/c1` | Grid C · Index rail | Narrow left rail lists every section, current one highlighted (scroll-spy) |
+| C2 | `/concept/c2` | Grid C · Pinned labels | Each section's label pins in the rail while that section scrolls |
+| C3 | `/concept/c3` | Grid C · Vertical rail | Vertical section names in the rail with a scroll-progress line |
+
+Grid concepts A to C come from James's Figma sketches (Main page, frames `2009:1957`, `2009:2084`, `2009:2282`): everything is a cell on a full-bleed column grid, grid lines not drawn, hairlines between rows, faint hover fill per item cell. Grid C's rail is meant to carry over to case-study pages as in-page navigation. Code: `app/home/grid/`.
 
 Feedback so far (2026-12-13): keep the big name hero saying just "UX Engineer"; keep work history by employer with sticky employer headings on the left; images must be large, v5-style screenshots; cut filler headers; under the hero, show skill sets (design, engineering, AI, domains) rather than design philosophy. Concept 2's layout and concept 3's work table didn't land; concept 3's subdivided cards did.
 

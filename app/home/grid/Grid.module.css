@@ -1,0 +1,517 @@
+/*
+ * Grid concepts A, B & C. Everything is a cell on a full-bleed column grid; the grid
+ * lines aren't drawn, only hairlines between rows. Tokens come from .Root (Home.module.css).
+ */
+
+.Page {
+  --pad: 16px;
+  --hover: hsla(0, 0%, 0%, 0.035);
+  --cols: minmax(0, 1fr);
+  --rail: 0px;
+}
+:global(html[data-mode="engineer"]) .Page {
+  --hover: hsla(0, 0%, 100%, 0.05);
+}
+@media (min-width: 720px) {
+  .Page {
+    --pad: 24px;
+  }
+}
+@media (min-width: 960px) {
+  .A {
+    --cols: repeat(3, minmax(0, 1fr));
+  }
+  .B {
+    --cols: repeat(5, minmax(0, 1fr));
+  }
+  .C {
+    --rail: 132px;
+    --cols: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Rows & cells */
+
+.Row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  border-top: 1px solid var(--rule);
+}
+.Cell {
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .S2 {
+    grid-column: span 2;
+  }
+  .S3 {
+    grid-column: span 3;
+  }
+  .S4 {
+    grid-column: span 4;
+  }
+  .S5 {
+    grid-column: span 5;
+  }
+  .Cell[data-start] {
+    grid-column-start: var(--start);
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  /* tablets: tiles pair up */
+  .TwoUp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.Pad {
+  padding: var(--pad);
+}
+
+/* Interactive cells fill their cell; hover tints the whole cell */
+.Item {
+  display: block;
+  height: 100%;
+  padding: var(--pad);
+}
+.Page .Item:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.Page .Item:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Type: a few roles only */
+
+.Meta {
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  text-transform: var(--meta-case);
+  letter-spacing: var(--meta-tracking);
+  color: var(--fg-3);
+}
+.Summary {
+  color: var(--fg-2);
+}
+.Label h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg-1);
+}
+.Label .Meta {
+  margin-top: 2px;
+}
+
+/* Hero */
+
+.Logo {
+  width: 28px;
+  height: auto;
+  margin-bottom: 72px;
+}
+:global(html[data-mode="engineer"]) .Logo {
+  filter: invert(1);
+}
+.Name {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.Name span {
+  margin-left: 0.3em;
+  color: var(--fg-3);
+}
+.Intro {
+  max-width: 62ch;
+  margin-top: 16px;
+  font-family: var(--font-meta);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.HeroLinks {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.Slash {
+  color: var(--fg-3);
+}
+
+/* Graphics & icons */
+
+.Graphic {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  border-radius: var(--radius-inner);
+  color: var(--fg-3);
+}
+.Graphic svg {
+  width: 40%;
+  max-width: 40px;
+  height: auto;
+}
+.Icon {
+  flex: none;
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+.IconSmall {
+  width: 28px;
+  height: 28px;
+}
+.Icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.IconCover img {
+  object-fit: cover;
+}
+
+/* Small tier */
+
+.Tile {
+  display: flex;
+  gap: 16px;
+}
+.TileText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.TileText strong {
+  font-weight: 500;
+}
+.TileText .Meta {
+  margin-top: 4px;
+}
+
+/* Big tier */
+
+/* a caption may follow in the same cell, so the image link only takes its own height */
+.Shot.Shot {
+  height: auto;
+}
+.Shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+}
+.FeatureText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.FeatureHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.FeatureHead h3 {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg-1);
+}
+.FeatureMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.Links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+/* caption under a screenshot: text left, meta right */
+@media (min-width: 720px) {
+  .FeatureSplit {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--pad);
+  }
+  .FeatureSplit .FeatureHead {
+    max-width: 52ch;
+  }
+  .FeatureSplit .FeatureMeta {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* Skills */
+
+.SkillGraphic {
+  height: auto;
+  aspect-ratio: 7 / 3;
+  margin-bottom: 16px;
+}
+.SkillName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg-1);
+}
+.Bullets {
+  margin-top: 6px;
+  font-family: var(--font-meta);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.Bullets li::before {
+  content: "· ";
+  color: var(--fg-3);
+}
+
+/* Sticky pieces */
+
+.StickyHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+@media (min-width: 960px) {
+  .StickyCell {
+    position: sticky;
+    top: var(--sticky-offset, 0px);
+    align-self: start;
+  }
+}
+
+/* ===== C: rail + content ===== */
+
+.Shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+}
+.Section {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.Section > .Rows > .Row:first-child {
+  border-top: 0;
+}
+.RailCell {
+  min-width: 0;
+}
+@media (max-width: 959px) {
+  .Section {
+    display: block;
+  }
+}
+@media (max-width: 959px) {
+  .RailCell:empty {
+    display: none;
+  }
+}
+
+/* C2: the section label pins in the rail while its section scrolls */
+.PinnedLabel {
+  display: block;
+  padding: var(--pad) 12px var(--pad) var(--pad);
+}
+@media (min-width: 960px) {
+  .PinnedLabel {
+    position: sticky;
+    top: 0;
+  }
+}
+.PinnedLabel a {
+  display: block;
+  color: var(--fg-1);
+  font-weight: 500;
+}
+
+/* C1 & C3: a fixed nav over the rail column */
+.Rail {
+  display: none;
+}
+@media (min-width: 960px) {
+  .Rail {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--pad) 12px var(--pad) var(--pad);
+    border-right: 1px solid var(--rule);
+  }
+}
+.RailLogo {
+  width: 22px;
+  height: auto;
+  margin-bottom: 40px;
+}
+:global(html[data-mode="engineer"]) .RailLogo {
+  filter: invert(1);
+}
+.RailList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.Page .RailList a {
+  display: block;
+  padding: 6px 0;
+  color: var(--fg-3);
+  font-size: 13px;
+  line-height: 1.25;
+}
+.Page .RailList a:hover {
+  color: var(--fg-1);
+  text-decoration: none;
+}
+.Page .RailList a[aria-current="true"] {
+  color: var(--fg-1);
+}
+.RailList a[aria-current="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 1px -12px;
+  border-radius: 50%;
+  background: var(--fg-1);
+}
+.RailList small {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+/* C3: vertical names + progress line */
+.Vertical {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  gap: 12px;
+  min-height: 0;
+}
+.Track {
+  position: relative;
+  flex: none;
+  width: 1px;
+  background: var(--rule);
+}
+.Fill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  background: var(--fg-1);
+}
+.Vertical nav {
+  display: flex;
+  flex: 1;
+}
+.Vertical .RailList {
+  flex: 1;
+  justify-content: space-between;
+  gap: 0;
+}
+.Page .Vertical .RailList a {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 4px 0;
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  text-transform: var(--meta-case);
+  letter-spacing: var(--meta-tracking);
+}
+.Vertical .RailList a[aria-current="true"]::before {
+  display: none;
+}
+
+/* Phones: the rail becomes a sticky bar naming the current section */
+.Main {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+.RailBar {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--pad);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-meta);
+  font-size: var(--size-meta);
+  text-transform: var(--meta-case);
+  letter-spacing: var(--meta-tracking);
+  color: var(--fg-1);
+}
+@media (min-width: 960px) {
+  .RailBar {
+    display: none;
+  }
+}
+
+/* Archive & footer rows */
+
+.Quiet {
+  padding: var(--pad);
+}
+.Foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: var(--pad);
+}
+
+/* Nested sub-grids inside a multi-column cell */
+.Sub2,
+.Sub4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 600px) {
+  .Sub2,
+  .Sub4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .Sub4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .B {
+    --sticky-offset: 64px;
+  }
+}
+
+/* C sections without a rail column; rows inside a section stack under one hairline */
+.Plain + .Plain {
+  border-top: 1px solid var(--rule);
+}
+.Rows {
+  min-width: 0;
+}
+.NoPad {
+  padding: 0;
+}
+.Plain > .Row:first-child {
+  border-top: 0;
+}

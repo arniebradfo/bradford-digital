@@ -55,6 +55,9 @@ export const person = {
     "design systems",
     " and the AI prototyping tools that use them.",
   ] as const,
+  /** Short hero paragraph for the grid concepts. */
+  intro:
+    "Currently building design systems & AI prototyping tools at Microsoft. Before that, 20+ React apps for federal agencies at PNNL, and command software for autonomous vehicles at Autonomous Solutions.",
   statement:
     "I design and build software, from research to production code. At Microsoft I work on Replica and the CoreAI Design System, tools that let teams prototype with AI while staying true to their design system. Before that, I spent ten years turning complex domains like cybersecurity, energy, and autonomous vehicles into software people can use.",
 };

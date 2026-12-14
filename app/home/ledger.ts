@@ -19,6 +19,7 @@ export interface Feature {
   links: LinkItem[];
   /** Screenshot; without one, a placeholder describes the image needed. */
   img?: StaticImageData;
+  icon?: StaticImageData;
   image: string;
 }
 
@@ -43,7 +44,11 @@ export interface LedgerGroup {
   links: IconLink[];
 }
 
-const feature = (name: string, img?: StaticImageData): Feature => ({ ...findProject(name), img });
+const feature = (name: string, img?: StaticImageData, icon?: StaticImageData): Feature => ({
+  ...findProject(name),
+  img,
+  icon,
+});
 
 const group = (id: string) => {
   const g = work.find((w) => w.id === id)!;
@@ -93,9 +98,17 @@ export const ledger: LedgerGroup[] = [
   {
     ...group("pnnl"),
     features: [
-      feature("RedEye", Src.media_lfsmedia_RedEye_RedEyeheaderpng),
-      feature("Hydropower eLibrary", Src.media_lfsmedia_HydroELibrary_HydroeLibraryheaderpng),
-      feature("IrrigationViz", Src.media_lfsmedia_IrrigationViz_IrrigationVizheaderpng),
+      feature("RedEye", Src.media_lfsmedia_RedEye_RedEyeheaderpng, linkContent.projectRedeye.imgSrc),
+      feature(
+        "Hydropower eLibrary",
+        Src.media_lfsmedia_HydroELibrary_HydroeLibraryheaderpng,
+        linkContent.projectHydropowerELibrary.imgSrc
+      ),
+      feature(
+        "IrrigationViz",
+        Src.media_lfsmedia_IrrigationViz_IrrigationVizheaderpng,
+        linkContent.projectIrrigationViz.imgSrc
+      ),
     ],
     links: [fromLinkContent(linkContent.blueprintStyler), fromLinkContent(linkContent.blueprintComponents)],
   },
@@ -125,6 +138,7 @@ export const ledger: LedgerGroup[] = [
           { label: "Live demo", href: "https://arniebradfo.github.io/avymap/#15.09/48.80559/-121.77503" },
         ],
         img: Src.media_lfsmedia_AvyMap_AvyMapheader2png,
+        icon: linkContent.projectAvyMap.imgSrc,
         image: "AvyMap slope danger map",
       },
     ],
@@ -144,3 +158,9 @@ export const ledger: LedgerGroup[] = [
     ],
   },
 ];
+
+/** Grid concepts split the personal group: plugins sit near the top, side projects at the end. */
+const personal = ledger.find((g) => g.id === "personal")!;
+export const plugins = personal.links;
+export const sideProjects = personal.features;
+export const employers = ledger.filter((g) => g.id !== "personal");

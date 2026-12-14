@@ -72,7 +72,7 @@
   }
   .CapHead {
     position: sticky;
-    top: 64px;
+    top: 24px;
     align-self: start;
   }
 }

@@ -120,7 +120,7 @@
   }
   .GroupHead {
     position: sticky;
-    top: 56px;
+    top: 24px;
     align-self: start;
   }
 }
