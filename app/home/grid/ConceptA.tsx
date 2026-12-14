@@ -17,7 +17,7 @@ const Group: React.FC<{ grp: Pick<LedgerGroup, "id" | "org" | "features" | "link
       </Cell>
     </Row>
     {grp.features.map((f) => (
-      <Row key={f.name}>
+      <Row key={f.name} className={g.Card}>
         <Cell span={2}>
           <Shot f={f} />
         </Cell>

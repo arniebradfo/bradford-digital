@@ -38,7 +38,7 @@ const GroupRows: React.FC<{ features: Feature[]; links: IconLink[] }> = ({ featu
   <>
     {lead && (
       <Row>
-        <Cell span={3}>
+        <Cell span={3} className={g.Card}>
           <Shot f={lead} />
           <FeatureText f={lead} split />
         </Cell>
@@ -47,7 +47,7 @@ const GroupRows: React.FC<{ features: Feature[]; links: IconLink[] }> = ({ featu
     {rest.length > 0 && (
       <Row className={g.TwoUp}>
         {rest.map((f) => (
-          <Cell key={f.name} span={2}>
+          <Cell key={f.name} span={2} className={g.Card}>
             <Shot f={f} />
             <FeatureText f={f} />
           </Cell>

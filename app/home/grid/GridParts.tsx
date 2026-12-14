@@ -10,18 +10,18 @@ import g from "./Grid.module.css";
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
 /** Link that works for internal and external hrefs. */
-const Go: React.FC<{ href: string; className?: string; children: React.ReactNode; label?: string }> = ({
-  href,
-  className,
-  children,
-  label,
-}) =>
+const Go: React.FC<
+  { href: string; className?: string; children: React.ReactNode; label?: string } & Pick<
+    React.ComponentProps<"a">,
+    "tabIndex" | "aria-hidden"
+  >
+> = ({ href, className, children, label, ...rest }) =>
   isExternal(href) ? (
-    <a href={href} className={className} aria-label={label} {...external}>
+    <a href={href} className={className} aria-label={label} {...rest} {...external}>
       {children}
     </a>
   ) : (
-    <Link href={href} className={className} aria-label={label}>
+    <Link href={href} className={className} aria-label={label} {...rest}>
       {children}
     </Link>
   );
@@ -108,9 +108,12 @@ export const Tile: React.FC<{ l: IconLink }> = ({ l }) => (
   </Go>
 );
 
-/** Big tier, image half: the screenshot is a link to the main destination. */
+/**
+ * Big tier, image half. Put it with FeatureText inside a .Card: the card tints on hover,
+ * and the name's link stretches over it. The image link is a duplicate for pointer users only.
+ */
 export const Shot: React.FC<{ f: Feature }> = ({ f }) => (
-  <Go href={f.links[0].href} className={cx(g.Item, g.Shot)} label={f.name}>
+  <Go href={f.links[0].href} className={cx(g.ShotLink, g.Shot)} tabIndex={-1} aria-hidden>
     {f.img ? (
       <Image src={f.img} alt={f.image} sizes="(min-width: 960px) 66vw, 100vw" placeholder="blur" />
     ) : (
@@ -128,7 +131,11 @@ export const FeatureText: React.FC<{ f: Feature; className?: string; split?: boo
   <div className={cx(g.Pad, g.FeatureText, split && g.FeatureSplit, className)}>
     <div className={g.FeatureHead}>
       <Icon src={f.icon} small />
-      <h3>{f.name}</h3>
+      <h3>
+        <Go href={f.links[0].href} className={g.Stretch}>
+          {f.name}
+        </Go>
+      </h3>
       <p className={g.Summary}>{f.summary}</p>
     </div>
     <div className={g.FeatureMeta}>

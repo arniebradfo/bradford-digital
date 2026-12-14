@@ -35,7 +35,13 @@
 .Row {
   display: grid;
   grid-template-columns: var(--cols);
-  border-top: 1px solid var(--rule);
+}
+
+/* No rules anywhere: sections are separated by space alone */
+.Page main > section,
+.Page .Main > section,
+.Page main > .Row + .Row {
+  margin-top: 40px;
 }
 .Cell {
   min-width: 0;
@@ -197,7 +203,36 @@
   margin-top: 4px;
 }
 
-/* Big tier */
+/* Big tier: screenshot + text are one card; hover tints the whole card */
+
+.Card {
+  position: relative;
+}
+.Page .Card:hover {
+  background: var(--hover);
+}
+.Page .Card:hover h3 a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+/* the name's link stretches over the card; other links sit above it */
+.Stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.Card .Links a,
+.Card .Meta a {
+  position: relative;
+  z-index: 1;
+}
+.ShotLink {
+  display: block;
+  padding: var(--pad);
+}
+.Page .ShotLink:hover {
+  text-decoration: none;
+}
 
 /* a caption may follow in the same cell, so the image link only takes its own height */
 .Shot.Shot {
@@ -300,10 +335,6 @@
 .Section {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  border-top: 1px solid var(--rule);
-}
-.Section > .Rows > .Row:first-child {
-  border-top: 0;
 }
 .RailCell {
   min-width: 0;
@@ -351,7 +382,6 @@
     top: 0;
     height: 100vh;
     padding: var(--pad) 12px var(--pad) var(--pad);
-    border-right: 1px solid var(--rule);
   }
 }
 .RailLogo {
@@ -455,7 +485,6 @@
   gap: 12px;
   padding: 10px var(--pad);
   background: var(--bg);
-  border-bottom: 1px solid var(--rule);
   font-family: var(--font-meta);
   font-size: var(--size-meta);
   text-transform: var(--meta-case);
@@ -502,16 +531,14 @@
   }
 }
 
-/* C sections without a rail column; rows inside a section stack under one hairline */
-.Plain + .Plain {
-  border-top: 1px solid var(--rule);
-}
 .Rows {
   min-width: 0;
 }
 .NoPad {
   padding: 0;
 }
-.Plain > .Row:first-child {
-  border-top: 0;
+
+/* The shared archive list draws row rules; drop them here (doubled class beats its :first-child rule) */
+.Page.Page details li {
+  border-top-width: 0;
 }
